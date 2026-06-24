@@ -1,0 +1,36 @@
+### Đăng nhập bằng curator
+POST http://localhost:8082/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "curator",
+  "password": "123456"
+}
+
+### Lấy toàn bộ tác phẩm với ROLE_ADMIN
+GET http://localhost:8082/api/gallery/artworks
+Authorization: Bearer {{adminAccessToken}}
+
+### Đăng nhập bằng artist1
+POST http://localhost:8082/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "artist1",
+  "password": "123456"
+}
+
+### Chỉ thấy tác phẩm public và tác phẩm ẩn của chính mình
+GET http://localhost:8082/api/gallery/artworks
+Authorization: Bearer {{artistAccessToken}}
+
+### Không truyền token, mong đợi 401
+GET http://localhost:8082/api/gallery/artworks
+
+### Đăng xuất
+POST http://localhost:8082/api/gallery/auth/logout
+Authorization: Bearer {{artistAccessToken}}
+
+### Dùng lại Access Token cũ, mong đợi 401
+GET http://localhost:8082/api/gallery/artworks
+Authorization: Bearer {{artistAccessToken}}
